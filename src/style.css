@@ -1,0 +1,330 @@
+/* 디자인 토큰: 색상·간격을 :root에서 일괄 관리. */
+:root {
+  --color-primary: #4f46e5;
+  --color-primary-dark: #4338ca;
+  --color-text: #1f2333;
+  --color-muted: #6b7280;
+  --color-line: #e5e7eb;
+  --color-bg: #f3f4f6;
+  --color-surface: #ffffff;
+  --color-danger: #e11d48;
+
+  /* 상태별 색상 */
+  --status-received: #2563eb; /* 접수 */
+  --status-progress: #d97706; /* 처리중 */
+  --status-done: #16a34a; /* 완료 */
+
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 18px;
+  --space-lg: 28px;
+
+  --radius: 14px;
+  --shadow: 0 4px 16px rgba(31, 35, 51, 0.08);
+  --font: "Pretendard", system-ui, -apple-system, "Malgun Gothic", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+body {
+  font-family: var(--font);
+  color: var(--color-text);
+  background: var(--color-bg);
+  line-height: 1.55;
+  padding: var(--space-md);
+}
+
+#app {
+  width: min(720px, 100%);
+  margin-inline: auto;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+/* 공통 카드 */
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: var(--space-md);
+}
+
+.card__title {
+  font-size: 1.05rem;
+  margin-bottom: var(--space-sm);
+}
+
+/* 헤더 */
+.header {
+  text-align: center;
+  padding-block: var(--space-sm);
+}
+.header__title {
+  font-size: 1.5rem;
+}
+.header__sub {
+  color: var(--color-muted);
+  font-size: 0.88rem;
+  margin-top: 4px;
+}
+
+/* 입력 폼 */
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.form__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--space-sm);
+}
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--color-muted);
+}
+.field input,
+.field textarea,
+.select {
+  font-family: inherit;
+  font-size: 0.92rem;
+  font-weight: 400;
+  color: var(--color-text);
+  padding: 9px 11px;
+  border: 1px solid var(--color-line);
+  border-radius: 9px;
+  background: #fff;
+}
+.field input:focus,
+.field textarea:focus,
+.select:focus {
+  outline: 2px solid var(--color-primary);
+  border-color: transparent;
+}
+.field textarea {
+  resize: vertical;
+}
+.form__error {
+  color: var(--color-danger);
+  font-size: 0.8rem;
+  min-height: 16px;
+}
+
+/* 버튼 */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  padding: 10px 18px;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+.btn--sm {
+  padding: 6px 12px;
+  font-size: 0.82rem;
+}
+.btn--primary {
+  background: var(--color-primary);
+  color: #fff;
+  align-self: flex-start;
+}
+.btn--primary:hover {
+  background: var(--color-primary-dark);
+}
+.btn--ghost {
+  background: #fff;
+  border-color: var(--color-line);
+  color: var(--color-text);
+}
+.btn--ghost:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+.btn--danger {
+  background: #fff;
+  border-color: var(--color-line);
+  color: var(--color-danger);
+}
+.btn--danger:hover {
+  background: var(--color-danger);
+  color: #fff;
+}
+
+/* 검색 + 필터 바 */
+.searchbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.searchbar__input {
+  flex: 1;
+  min-width: 200px;
+  font-family: inherit;
+  font-size: 0.92rem;
+  padding: 9px 12px;
+  border: 1px solid var(--color-line);
+  border-radius: 9px;
+}
+.searchbar__input:focus {
+  outline: 2px solid var(--color-primary);
+  border-color: transparent;
+}
+.searchbar__filters {
+  display: flex;
+  gap: 6px;
+}
+.chip {
+  padding: 7px 13px;
+  border: 1px solid var(--color-line);
+  border-radius: 999px;
+  background: #fff;
+  font-size: 0.83rem;
+  font-weight: 600;
+  color: var(--color-muted);
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+.chip:hover {
+  border-color: var(--color-primary);
+  color: var(--color-primary);
+}
+.chip--active {
+  background: var(--color-primary);
+  border-color: var(--color-primary);
+  color: #fff;
+}
+
+/* 요약 줄 */
+.summary {
+  font-size: 0.85rem;
+  color: var(--color-muted);
+  padding-inline: 4px;
+}
+
+/* 목록 */
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.empty {
+  text-align: center;
+  color: var(--color-muted);
+  padding: var(--space-lg);
+  background: var(--color-surface);
+  border: 1px dashed var(--color-line);
+  border-radius: var(--radius);
+}
+
+/* 문의 카드 */
+.inquiry {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-sm);
+}
+.inquiry__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--space-sm);
+}
+.inquiry__who strong {
+  font-size: 1rem;
+}
+.inquiry__contact {
+  color: var(--color-muted);
+  font-size: 0.85rem;
+  margin-left: 6px;
+}
+.inquiry__content {
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+.inquiry__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-sm);
+  flex-wrap: wrap;
+}
+.inquiry__date {
+  font-size: 0.82rem;
+  color: var(--color-muted);
+}
+.inquiry__actions {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.inquiry__actions--end {
+  justify-content: flex-end;
+}
+
+/* 상태 뱃지 */
+.badge {
+  flex-shrink: 0;
+  padding: 4px 11px;
+  border-radius: 999px;
+  color: #fff;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.badge--received {
+  background: var(--status-received);
+}
+.badge--progress {
+  background: var(--status-progress);
+}
+.badge--done {
+  background: var(--status-done);
+}
+
+.select--sm {
+  padding: 6px 10px;
+  font-size: 0.82rem;
+  border-radius: 8px;
+}
+
+/* 백업 바 */
+.backup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-sm);
+}
+.backup__label {
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+.backup__actions {
+  display: flex;
+  gap: 6px;
+}
+.backup__msg {
+  flex-basis: 100%;
+  font-size: 0.82rem;
+  color: var(--color-muted);
+}
+
+/* 반응형 */
+@media (max-width: 560px) {
+  .form__grid {
+    grid-template-columns: 1fr;
+  }
+}
